@@ -86,7 +86,7 @@
       gap: 8px;
     }
 
-    select, button, button.secondary {
+    select, button, .secondary {
       font-family: var(--font-ui);
       font-size: 12px;
       border-radius: 3px;

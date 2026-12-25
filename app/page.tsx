@@ -124,7 +124,9 @@ export default function Home() {
         <section className="pane" id="leftPane" ref={leftPaneRef}>
           <div className="tab-bar">
             <div className="tab">
-              <Badge variant="ghost" className="tab-badge">{"{}"}</Badge>
+              <Badge variant="ghost" className="tab-badge">
+                {inputFileName.includes("json") ? "{}" : "txt"}
+              </Badge>
               <span>{inputFileName}</span>
             </div>
             <div className="tab-actions">
