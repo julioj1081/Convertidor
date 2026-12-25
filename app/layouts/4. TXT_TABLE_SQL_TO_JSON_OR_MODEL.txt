@@ -1,0 +1,6 @@
+id	nombre	edad	sueldo	fechaRegistro
+1	Julio	28	15000.50	2026-12-24
+2	Carlos	30	18000.75	2026-12-20
+3	Ana	25	12000.00	2026-12-15
+4	Mariana	32	21500.25	2026-11-30
+5	Roberto	27	17500.00	2026-11-18

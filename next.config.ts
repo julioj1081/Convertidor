@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+      "*.txt": {
+        condition: { query: "?raw" },
+        type: "text",
+      },
     },
   },
 };

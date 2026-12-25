@@ -1,0 +1,349 @@
+    :root {
+      --bg-titlebar: #323233;
+      --bg-toolbar: #252526;
+      --bg-tabs: #252526;
+      --bg-tab-active: #1e1e1e;
+      --bg-tab-inactive: #2d2d2d;
+      --bg-editor: #1e1e1e;
+      --bg-gutter: #1e1e1e;
+      --bg-statusbar: #007acc;
+      --border-color: #3c3c3c;
+      --text-primary: #d4d4d4;
+      --text-muted: #858585;
+      --accent: #007acc;
+      --accent-hover: #1f8ad2;
+      --accent2: #cc8800;
+      --accent2-hover: #d29f1f;
+      --font-ui: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-code: "Fira Code", Consolas, "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-editor);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Barra de título estilo VS Code */
+    .titlebar {
+      height: 32px;
+      background-color: var(--bg-titlebar);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 12px;
+      color: #cccccc;
+      border-bottom: 1px solid #222;
+      user-select: none;
+    }
+
+    .window-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+
+    /* Barra de acciones superior */
+    .toolbar {
+      min-height: 44px;
+      background-color: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      gap: 10px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, button, button.secondary {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--border-color);
+      background-color: #3c3c3c;
+      color: #ffffff;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    select:hover, button:hover {
+      background-color: #4a4a4a;
+    }
+
+    button.primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    button.primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    button.secondary {
+      background-color: var(--accent2);
+      border-color: var(--accent2);
+      font-weight: 500;
+    }
+
+    button.secondary:hover {
+      background-color: var(--accent2-hover);
+    }
+
+    /* Contenedor de paneles divididos 50 / 50 */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+
+    .pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 220px;
+      min-height: 0;
+    }
+
+    /* Divisor redimensionable */
+    .resizer {
+      width: 5px;
+      background-color: var(--border-color);
+      cursor: col-resize;
+      transition: background-color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .resizer:hover, .resizer.active {
+      background-color: var(--accent);
+    }
+
+    /* Pestaña de archivo */
+    .tab-bar {
+      height: 36px;
+      background-color: var(--bg-tabs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .tab {
+      height: 100%;
+      background-color: var(--bg-tab-active);
+      border-top: 2px solid var(--accent);
+      border-right: 1px solid var(--border-color);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    .tab-badge {
+      font-family: var(--font-code);
+      font-size: 10px;
+      color: #ffca28;
+      font-weight: 600;
+    }
+
+    .tab-badge.output {
+      color: #4ec9b0;
+    }
+
+    .tab-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: 8px;
+    }
+
+    .tab-actions button {
+      padding: 3px 8px;
+      font-size: 11px;
+      background: transparent;
+      border-color: transparent;
+      color: #cccccc;
+    }
+
+    .tab-actions button:hover {
+      background-color: #3a3d41;
+      color: #ffffff;
+    }
+
+    /* Área del editor con números de línea */
+    .editor-wrapper {
+      flex: 1;
+      display: flex;
+      position: relative;
+      background-color: var(--bg-editor);
+      min-height: 0;
+    }
+
+    .line-numbers {
+      width: 48px;
+      padding: 12px 8px 12px 0;
+      text-align: right;
+      background-color: var(--bg-gutter);
+      color: var(--text-muted);
+      font-family: var(--font-code);
+      font-size: 13px;
+      line-height: 1.6;
+      user-select: none;
+      overflow: hidden;
+      border-right: 1px solid #2b2b2b;
+      flex-shrink: 0;
+    }
+
+    textarea.code-area {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      padding: 12px 14px;
+      background-color: var(--bg-editor);
+      color: var(--text-primary);
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: var(--font-code);
+      font-size: 13px;
+      line-height: 1.6;
+      tab-size: 4;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    textarea.code-area::placeholder {
+      color: #555555;
+    }
+
+    textarea.code-area::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    textarea.code-area::-webkit-scrollbar-track {
+      background: var(--bg-editor);
+    }
+
+    textarea.code-area::-webkit-scrollbar-thumb {
+      background: #424242;
+    }
+
+    textarea.code-area::-webkit-scrollbar-thumb:hover {
+      background: #555555;
+    }
+
+    /* Barra de estado inferior */
+    .statusbar {
+      height: 24px;
+      background-color: var(--bg-statusbar);
+      color: #ffffff;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      user-select: none;
+    }
+
+    .statusbar-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Responsive para móviles */
+    @media (max-width: 768px) {
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 12px;
+      }
+      .toolbar-group {
+        flex: none;
+        width: 100%;
+        gap: 6px;
+      }
+      .toolbar-group > [data-slot="select-trigger"] {
+        width: 100%;
+      }
+      .workspace {
+        flex-direction: column;
+      }
+      .resizer {
+        width: 100%;
+        height: 5px;
+        cursor: row-resize;
+      }
+      .pane {
+        min-width: 0;
+        min-height: 180px;
+      }
+    }
+
+
+.estilo_dialog {
+  width: calc(100vw - 2rem);
+  max-width: 480px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .estilo_dialog {
+    padding: 24px;
+  }
+}
+
+.footer_dialog {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.625rem;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .footer_dialog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

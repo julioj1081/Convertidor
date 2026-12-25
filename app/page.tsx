@@ -1,69 +1,320 @@
-import Image from "next/image";
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import Editor, { type OnMount } from "@monaco-editor/react"
+
+import "./css/style.css"
+
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { ButtonGroup } from "@/components/ui/button-group"
+import { Alert_txt_separete_txt } from "./custom/Alert_txt_separete_txt"
+import { ModeAlertDialog } from "./custom/Alert"
+import { Separator } from "@/components/ui/separator"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { modes, usePage } from "./hook/usePage"
 
 export default function Home() {
+  const [separateOpen, setSeparateOpen] = useState(false)
+  const inputEditorRef = useRef<Parameters<OnMount>[0] | null>(null)
+  const outputEditorRef = useRef<Parameters<OnMount>[0] | null>(null)
+
+  const {mode, pendingMode, dialogOpen, inputFileName, outputFileName, handleModeChange, handleDialogOpenChange, confirmSubOption,
+        inputCode, draggingRef, workspaceRef, leftPaneRef, statusTimerRef, isDragging, outputCode,
+        outputReadOnly, cursor, status,
+        convert, loadExample, setIsDragging, setInputCode, formatJson, copyText, clearAll, setCursor, setOutputReadOnly, setOutputCode, setStatus} = usePage();
+
+  useEffect(() => {
+    const onMove = (event: MouseEvent) => {
+      if (!draggingRef.current || window.innerWidth <= 768) return
+      const workspace = workspaceRef.current
+      const leftPane = leftPaneRef.current
+      if (!workspace || !leftPane) return
+      const rect = workspace.getBoundingClientRect()
+      const percentage = ((event.clientX - rect.left) / rect.width) * 100
+      if (percentage > 20 && percentage < 80) {
+        leftPane.style.flex = `0 0 ${percentage}%`
+      }
+    }
+    const onUp = () => {
+      if (!draggingRef.current) return
+      draggingRef.current = false
+      setIsDragging(false)
+      document.body.style.cursor = "default"
+    }
+    document.addEventListener("mousemove", onMove)
+    document.addEventListener("mouseup", onUp)
+    return () => {
+      document.removeEventListener("mousemove", onMove)
+      document.removeEventListener("mouseup", onUp)
+      document.body.style.cursor = "default"
+      if (statusTimerRef.current !== null) {
+        window.clearTimeout(statusTimerRef.current)
+      }
+    }
+  }, [])
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      <div className="toolbar">
+        <div className="toolbar-group flex-1 flex-wrap">
+          <Select value={mode} onValueChange={(value) => handleModeChange(value ?? modes[0].value)} items={modes}>
+            <SelectTrigger
+              id="modeSelect"
+              title="Modo de conversión"
+              aria-label="Modo de conversión"
+              className="w-full sm:w-80"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {modes.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          <Separator orientation="vertical" className="h-6" />
+
+          <ButtonGroup>
+            <Button size="xs" className="primary" id="btnConvert" onClick={convert}>
+              Convertir ▶
+            </Button>
+            &nbsp;
+            <Button
+              size="xs"
+              className="primary"
+              onClick={loadExample}
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+              Ejemplo ▶
+            </Button>
+          </ButtonGroup>
+
+          <Separator orientation="vertical" className="h-6" />
+
+          <Button
+            className="secondary"
+            size="xs"
+            onClick={() => setSeparateOpen(true)}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            SEPARA y PARTICIONA TXT
+          </Button>
+
+          <Button className="secondary" size="xs" >
+            UNE TXTs A CVS
+          </Button>
+        </div>
+
+        <ButtonGroup>
+          <Button variant="outline" id="btnClear" onClick={clearAll}>
+            Limpiar todo
+          </Button>
+        </ButtonGroup>
+      </div>
+
+      <main className="workspace" id="workspace" ref={workspaceRef}>
+        <section className="pane" id="leftPane" ref={leftPaneRef}>
+          <div className="tab-bar">
+            <div className="tab">
+              <Badge variant="ghost" className="tab-badge">{"{}"}</Badge>
+              <span>{inputFileName}</span>
+            </div>
+            <div className="tab-actions">
+              <Button
+                variant="ghost"
+                size="xs"
+                type="button"
+                id="btnFormat"
+                onClick={() => {
+                  const editor = inputEditorRef.current
+                  const value = editor?.getValue() ?? inputCode
+                  try {
+                    const formatted = JSON.stringify(JSON.parse(value), null, 4)
+                    setInputCode(formatted)
+                    setStatus("JSON formateado")
+                  } catch {
+                    const action = editor?.getAction("editor.action.formatDocument")
+                    if (action?.isSupported()) {
+                      void action.run()
+                      setStatus("Formateado")
+                    } else {
+                      setStatus("Sin formateador para este tipo")
+                    }
+                  }
+                }}
+              >
+                Formatear
+              </Button>
+              <Button
+                variant="ghost"
+                size="xs"
+                type="button"
+                onClick={() => copyText(inputCode)}
+              >
+                Copiar
+              </Button>
+            </div>
+          </div>
+          <div className="editor-wrapper">
+            <Editor
+              height="100%"
+              width="100%"
+              language={inputFileName.endsWith(".json") ? "json" : "plaintext"}
+              theme="vs-dark"
+              value={inputCode}
+              onChange={(value) => setInputCode(value ?? "")}
+              onMount={(editor) => {
+                inputEditorRef.current = editor
+                editor.onDidChangeCursorPosition((e) => {
+                  setCursor({ ln: e.position.lineNumber, col: e.position.column })
+                })
+              }}
+              options={{
+                minimap: { enabled: false },
+                fontSize: 13,
+                fontFamily: '"Fira Code", Consolas, "Courier New", monospace',
+                lineNumbers: "on",
+                lineNumbersMinChars: 3,
+                lineDecorationsWidth: 10,
+                glyphMargin: false,
+                folding: false,
+                scrollBeyondLastLine: false,
+                automaticLayout: true,
+                tabSize: 4,
+                renderLineHighlight: "line",
+                padding: { top: 12, bottom: 12 },
+              }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          </div>
+        </section>
+
+        <div
+          className={isDragging ? "resizer active" : "resizer"}
+          id="resizer"
+          onMouseDown={() => {
+            draggingRef.current = true
+            setIsDragging(true)
+            document.body.style.cursor = "col-resize"
+          }}
+        />
+
+        <section className="pane" id="rightPane">
+          <div className="tab-bar">
+            <div className="tab">
+              <Badge variant="ghost" className="tab-badge output">&lt;/&gt;</Badge>
+              <span id="outputTabName">{outputFileName}</span>
+            </div>
+            <div className="tab-actions">
+              <Button
+                variant="ghost"
+                size="xs"
+                type="button"
+                onClick={() => {
+                  const editor = outputEditorRef.current
+                  const value = editor?.getValue() ?? outputCode
+                  try {
+                    const formatted = JSON.stringify(JSON.parse(value), null, 4)
+                    setOutputCode(formatted)
+                    setStatus("JSON formateado")
+                  } catch {
+                    const action = editor?.getAction("editor.action.formatDocument")
+                    if (action?.isSupported()) {
+                      void action.run()
+                      setStatus("Formateado")
+                    } else {
+                      setStatus("Sin formateador para este tipo")
+                    }
+                  }
+                }}
+              >
+                Formatear
+              </Button>
+              <Button
+                variant="ghost"
+                size="xs"
+                type="button"
+                id="btnToggleReadonly"
+                onClick={() => setOutputReadOnly((value) => !value)}
+              >
+                Solo lectura: {outputReadOnly ? "ON" : "OFF"}
+              </Button>
+              <Button
+                variant="ghost"
+                size="xs"
+                type="button"
+                onClick={() => copyText(outputCode)}
+              >
+                Copiar
+              </Button>
+            </div>
+          </div>
+          <div className="editor-wrapper">
+            <Editor
+              height="100%"
+              width="100%"
+              language={outputFileName.endsWith(".json") ? "json" : outputFileName.endsWith(".cs") ? "csharp" : outputFileName.endsWith(".sql") ? "sql" : "plaintext"}
+              theme="vs-dark"
+              value={outputCode}
+              onChange={(value) => setOutputCode(value ?? "")}
+              onMount={(editor) => {
+                outputEditorRef.current = editor
+                editor.onDidChangeCursorPosition((e) => {
+                  setCursor({ ln: e.position.lineNumber, col: e.position.column })
+                })
+              }}
+              options={{
+                readOnly: outputReadOnly,
+                minimap: { enabled: false },
+                fontSize: 13,
+                fontFamily: '"Fira Code", Consolas, "Courier New", monospace',
+                lineNumbers: "on",
+                lineNumbersMinChars: 3,
+                lineDecorationsWidth: 10,
+                glyphMargin: false,
+                folding: false,
+                scrollBeyondLastLine: false,
+                automaticLayout: true,
+                tabSize: 4,
+                renderLineHighlight: "line",
+                padding: { top: 12, bottom: 12 },
+              }}
+            />
+          </div>
+        </section>
       </main>
-    </div>
-  );
+
+      <footer className="statusbar">
+        <div className="statusbar-group">
+          <span id="statusMessage">{status}</span>
+        </div>
+        <div className="statusbar-group">
+          <span id="cursorPos">{`Ln ${cursor.ln}, Col ${cursor.col}`}</span>
+          <span>Espacios: 4</span>
+          <span>UTF-8</span>
+          <span>LF</span>
+        </div>
+      </footer>
+
+
+      <ModeAlertDialog
+        open={dialogOpen}
+        onOpenChange={handleDialogOpenChange}
+        pendingMode={pendingMode}
+        onConfirm={confirmSubOption}
+      />
+
+      <Alert_txt_separete_txt
+        open={separateOpen}
+        onOpenChange={setSeparateOpen}
+      />
+    </>
+  )
 }
