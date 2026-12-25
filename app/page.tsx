@@ -8,6 +8,7 @@ import "./css/style.css"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
+import {Alert_txt_union_cvs} from "./custom/Alert_txt_union_cvs"
 import { Alert_txt_separete_txt } from "./custom/Alert_txt_separete_txt"
 import { ModeAlertDialog } from "./custom/Alert"
 import { Separator } from "@/components/ui/separator"
@@ -21,6 +22,7 @@ import {
 import { modes, usePage } from "./hook/usePage"
 
 export default function Home() {
+  const [combinadedOpen, setConbinadedOpen] = useState(false)
   const [separateOpen, setSeparateOpen] = useState(false)
   const inputEditorRef = useRef<Parameters<OnMount>[0] | null>(null)
   const outputEditorRef = useRef<Parameters<OnMount>[0] | null>(null)
@@ -108,7 +110,11 @@ export default function Home() {
             SEPARA y PARTICIONA TXT
           </Button>
 
-          <Button className="secondary" size="xs" >
+          <Button 
+            className="secondary" 
+            size="xs" 
+            onClick={() => setConbinadedOpen(true)}
+          >
             UNE TXTs A CVS
           </Button>
         </div>
@@ -317,6 +323,13 @@ export default function Home() {
         open={separateOpen}
         onOpenChange={setSeparateOpen}
       />
+
+      <Alert_txt_union_cvs 
+        open={combinadedOpen}
+        onOpenChange={setConbinadedOpen}
+      />
+
+
     </>
   )
 }

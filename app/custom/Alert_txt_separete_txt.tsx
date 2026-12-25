@@ -4,12 +4,8 @@
 import { useState } from "react"
 
 import {
-  AlignLeft,
-  CornerDownLeft,
   Download,
   FileText,
-  Margin,
-  MarginTop,
   Minus,
   Plus,
   Scissors,
@@ -60,27 +56,6 @@ type PartitionTxtDialogProps = {
   onOpenChange: (open: boolean) => void
   onPartitioned?: (result: PartitionResult) => void
 }
-
-// --------------------------------------------------
-// CONFIGURATION
-// --------------------------------------------------
-
-const splitOptions = [
-  {
-    value: "comma" as const,
-    title: "Separar por coma",
-    token: ",",
-    description: "Cada segmento separado por coma se convierte en un registro.",
-    icon: Scissors,
-  },
-  {
-    value: "newline" as const,
-    title: "Separar por salto de línea",
-    token: "\\n",
-    description: "Cada línea del documento se convierte en un registro.",
-    icon: CornerDownLeft,
-  },
-]
 
 const outputOptions = [
   {
@@ -317,6 +292,8 @@ export function Alert_txt_separete_txt({
     formatLine("valor1", outputFormat, lineEnding),
     formatLine("valor2", outputFormat, lineEnding),
     formatLine("valor3", outputFormat, lineEnding),
+    formatLine("valor4", outputFormat, lineEnding),
+    formatLine("valor5", outputFormat, lineEnding),
   ].join("\n")
 
   // ------------------------------------------------
