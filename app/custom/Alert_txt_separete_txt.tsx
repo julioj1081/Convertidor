@@ -740,7 +740,7 @@ export function Alert_txt_separete_txt({
 
           <div className="flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row">
 
-            <AlertDialogCancel>
+            <AlertDialogCancel variant='destructive' className='destructive'>
               Cancelar
             </AlertDialogCancel>
 

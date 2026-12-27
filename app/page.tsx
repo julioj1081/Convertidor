@@ -117,6 +117,15 @@ export default function Home() {
           >
             UNE TXTs A CVS
           </Button>
+
+          <Button 
+            className='destructive'
+            variant="destructive"
+            size="xs" 
+            onClick={() => setConbinadedOpen(true)}
+          >
+            Convert Word to Pdf
+          </Button>
         </div>
 
         <ButtonGroup>
