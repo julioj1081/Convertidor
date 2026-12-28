@@ -20,12 +20,18 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { modes, usePage } from "./hook/usePage"
+import { Alert_word_to_pdf } from "./custom/Alert_word_to_pdf"
+import { setupMonaco } from "@/lib/monaco-setup"
+
+setupMonaco()
 
 export default function Home() {
   const [combinadedOpen, setConbinadedOpen] = useState(false)
+  const [convertWordToPDFOpen, setConvertWordToPDFOpen] = useState(false)
   const [separateOpen, setSeparateOpen] = useState(false)
   const inputEditorRef = useRef<Parameters<OnMount>[0] | null>(null)
   const outputEditorRef = useRef<Parameters<OnMount>[0] | null>(null)
+  const activeEditorRef = useRef<Parameters<OnMount>[0] | null>(null)
 
   const {mode, pendingMode, dialogOpen, inputFileName, outputFileName, handleModeChange, handleDialogOpenChange, confirmSubOption,
         inputCode, draggingRef, workspaceRef, leftPaneRef, statusTimerRef, isDragging, outputCode,
@@ -52,9 +58,25 @@ export default function Home() {
     }
     document.addEventListener("mousemove", onMove)
     document.addEventListener("mouseup", onUp)
+    const onKeyDown = (event: KeyboardEvent) => {
+      const isPaletteShortcut =
+        event.key === "F1" ||
+        ((event.ctrlKey || event.metaKey) && event.shiftKey && event.code === "KeyP")
+      if (!isPaletteShortcut || document.querySelector('[role="dialog"]')) return
+
+      event.preventDefault()
+      event.stopImmediatePropagation()
+
+      const editor = activeEditorRef.current ?? inputEditorRef.current
+      editor?.focus()
+      void editor?.getAction("editor.action.quickCommand")?.run()
+    }
+    window.addEventListener("keydown", onKeyDown, true)
+
     return () => {
       document.removeEventListener("mousemove", onMove)
       document.removeEventListener("mouseup", onUp)
+      window.removeEventListener("keydown", onKeyDown, true)
       document.body.style.cursor = "default"
       if (statusTimerRef.current !== null) {
         window.clearTimeout(statusTimerRef.current)
@@ -107,7 +129,7 @@ export default function Home() {
             size="xs"
             onClick={() => setSeparateOpen(true)}
           >
-            SEPARA y PARTICIONA TXT
+            .txt/.txts
           </Button>
 
           <Button 
@@ -115,14 +137,14 @@ export default function Home() {
             size="xs" 
             onClick={() => setConbinadedOpen(true)}
           >
-            UNE TXTs A CVS
+            .txt/.cvs
           </Button>
 
           <Button 
             className='destructive'
             variant="destructive"
             size="xs" 
-            onClick={() => setConbinadedOpen(true)}
+            onClick={() => setConvertWordToPDFOpen(true)}
           >
             Convert Word to Pdf
           </Button>
@@ -190,6 +212,10 @@ export default function Home() {
               onChange={(value) => setInputCode(value ?? "")}
               onMount={(editor) => {
                 inputEditorRef.current = editor
+                activeEditorRef.current = editor
+                editor.onDidFocusEditorWidget(() => {
+                  activeEditorRef.current = editor
+                })
                 editor.onDidChangeCursorPosition((e) => {
                   setCursor({ ln: e.position.lineNumber, col: e.position.column })
                 })
@@ -197,6 +223,7 @@ export default function Home() {
               options={{
                 minimap: { enabled: false },
                 fontSize: 13,
+                lineHeight: 13,
                 fontFamily: '"Fira Code", Consolas, "Courier New", monospace',
                 lineNumbers: "on",
                 lineNumbersMinChars: 3,
@@ -283,6 +310,10 @@ export default function Home() {
               onChange={(value) => setOutputCode(value ?? "")}
               onMount={(editor) => {
                 outputEditorRef.current = editor
+                activeEditorRef.current = editor
+                editor.onDidFocusEditorWidget(() => {
+                  activeEditorRef.current = editor
+                })
                 editor.onDidChangeCursorPosition((e) => {
                   setCursor({ ln: e.position.lineNumber, col: e.position.column })
                 })
@@ -291,6 +322,7 @@ export default function Home() {
                 readOnly: outputReadOnly,
                 minimap: { enabled: false },
                 fontSize: 13,
+                lineHeight: 13,
                 fontFamily: '"Fira Code", Consolas, "Courier New", monospace',
                 lineNumbers: "on",
                 lineNumbersMinChars: 3,
@@ -337,6 +369,8 @@ export default function Home() {
         open={combinadedOpen}
         onOpenChange={setConbinadedOpen}
       />
+
+      <Alert_word_to_pdf open={convertWordToPDFOpen} onOpenChange={setConvertWordToPDFOpen} />
 
 
     </>

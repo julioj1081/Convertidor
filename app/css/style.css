@@ -105,7 +105,7 @@
       background-color: #4a4a4a;
     }
 
-    button{
+    .toolbar button, .secondary {
       padding: 1rem;
       margin: 0.2em;
     }
@@ -239,7 +239,7 @@
       color: var(--text-muted);
       font-family: var(--font-code);
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1;
       user-select: none;
       overflow: hidden;
       border-right: 1px solid #2b2b2b;
@@ -258,7 +258,7 @@
       resize: none;
       font-family: var(--font-code);
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1;
       tab-size: 4;
       white-space: pre;
       overflow: auto;

@@ -313,7 +313,7 @@ export const usePage = () => {
   const [mongoAction, setMongoAction] = useState<MongoAction | null>(null)
   const [sqlToChoice, setSqlToChoice] = useState<"json" | "cs" | null>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
-  const [inputCode, setInputCode] = useState(examplesByMode[modes[0].value])
+  const [inputCode, setInputCode] = useState("")
   const [outputCode, setOutputCode] = useState("")
   const [cursor, setCursor] = useState({ ln: 1, col: 1 })
   const [status, setStatus] = useState("Listo")
