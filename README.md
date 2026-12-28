@@ -83,6 +83,23 @@ npx tsc --noEmit
 npm run lint
 ```
 
+## Docker
+
+Con Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+O sin Compose:
+
+```bash
+docker build -t convert-files .
+docker run --rm -p 3000:3000 convert-files
+```
+
+Luego abre [http://localhost:3000](http://localhost:3000). La imagen instala solo dependencias de producción y conserva `node_modules/monaco-editor/min/vs`, necesario para la ruta `/monaco/vs`.
+
 ## Notas
 
 - Toda la conversión se ejecuta en el navegador; los archivos no salen del equipo.
