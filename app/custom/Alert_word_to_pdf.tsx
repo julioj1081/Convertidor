@@ -275,6 +275,7 @@ export const Alert_word_to_pdf = ({ open = false, onOpenChange }: PDFDialogProps
                       type="button"
                       variant="outline"
                       size="sm"
+                      className="btn-run"
                       onClick={() => downloadResult(item)}
                     >
                       <Download data-icon="inline-start" />
@@ -287,7 +288,7 @@ export const Alert_word_to_pdf = ({ open = false, onOpenChange }: PDFDialogProps
           )}
         </div>
 
-        <AlertDialogFooter className="mx-0 mb-0 items-center bg-transparent p-0 pt-4 sm:justify-between">
+        <AlertDialogFooter className="mx-0 mb-0 mt-5 items-center bg-transparent p-0 pt-4 sm:justify-between">
           <span
             role={error ? "alert" : undefined}
             aria-live="polite"
@@ -312,6 +313,7 @@ export const Alert_word_to_pdf = ({ open = false, onOpenChange }: PDFDialogProps
             </AlertDialogCancel>
 
             <Button
+              className="btn-run"
               onClick={results.length > 0 ? downloadAll : handleConvert}
               disabled={!canSubmit && results.length === 0}
             >

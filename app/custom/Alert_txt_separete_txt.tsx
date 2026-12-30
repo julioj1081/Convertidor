@@ -720,7 +720,7 @@ export function Alert_txt_separete_txt({
 
         {/* FOOTER */}
 
-        <AlertDialogFooter className="mx-0 mb-0 items-center bg-transparent p-0 pt-4 sm:justify-between">
+        <AlertDialogFooter className="mx-0 mb-0 mt-5 items-center bg-transparent p-0 pt-4 sm:justify-between">
 
           <span
             role={error ? "alert" : undefined}
@@ -745,6 +745,7 @@ export function Alert_txt_separete_txt({
             </AlertDialogCancel>
 
             <Button
+              className="btn-run"
               onClick={handlePartition}
               disabled={!canSubmit}
             >

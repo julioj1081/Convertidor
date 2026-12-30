@@ -551,6 +551,7 @@ export const Alert_txt_union_cvs = ({open = false, onOpenChange, onCombined}: Tx
                                 type="button"
                                 variant="outline"
                                 size="sm"
+                                className="btn-run"
                                 onClick={handleDownload}
                             >
                                 <Download data-icon="inline-start" />
@@ -561,7 +562,7 @@ export const Alert_txt_union_cvs = ({open = false, onOpenChange, onCombined}: Tx
                 </section>
             </div>
 
-            <AlertDialogFooter className="mx-0 mb-0 items-center bg-transparent p-0 pt-4 sm:justify-between">
+            <AlertDialogFooter className="mx-0 mb-0 mt-5 items-center bg-transparent p-0 pt-4 sm:justify-between">
                  <span
             role={error ? "alert" : undefined}
             aria-live="polite"
@@ -587,6 +588,7 @@ export const Alert_txt_union_cvs = ({open = false, onOpenChange, onCombined}: Tx
             </AlertDialogCancel>
 
             <Button
+              className="btn-run"
               onClick={handleConvertFileCVS}
               disabled={!canSubmit && !result}
             >
